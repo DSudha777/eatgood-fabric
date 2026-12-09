@@ -1,0 +1,71 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "nb_01_bronze",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "bb0083b1-879d-4ac2-b283-c22d7b3564df",
+          "workspaceId": "97a46eef-8a52-4a23-a15e-acff31c9cb0e",
+          "sessionTag": "eatgood_daily"
+        }
+      },
+      {
+        "name": "nb_02_silver",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "nb_01_bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "a2e816c8-edd1-406e-a075-9d3fc2d21be2",
+          "workspaceId": "97a46eef-8a52-4a23-a15e-acff31c9cb0e",
+          "sessionTag": "eatgood_daily"
+        }
+      },
+      {
+        "name": "nb_03_gold",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "nb_02_silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "82cce788-8858-45f7-80cd-cbd6b06183cc",
+          "workspaceId": "97a46eef-8a52-4a23-a15e-acff31c9cb0e",
+          "sessionTag": "eatgood_daily"
+        }
+      }
+    ]
+  }
+}

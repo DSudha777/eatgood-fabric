@@ -1,0 +1,3 @@
+﻿# Source data: large SQLite files (70+ MB each), kept out of git
+data/*.db
+

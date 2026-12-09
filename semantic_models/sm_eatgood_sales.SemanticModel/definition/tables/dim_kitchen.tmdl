@@ -1,0 +1,88 @@
+table dim_kitchen
+	lineageTag: 789b08ae-96ba-4916-b3a9-b8ca0d11e7dd
+	sourceLineageTag: [dbo].[dim_kitchen]
+
+	column kitchen_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 37f960e0-92e7-48cb-accd-57f36c541cb9
+		sourceLineageTag: kitchen_id
+		summarizeBy: none
+		sourceColumn: kitchen_id
+
+		annotation SummarizationSetBy = User
+
+	column city
+		dataType: string
+		lineageTag: 580c4b18-51cf-469e-b3ae-3af9316f2cd8
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 43af1eb8-16ac-46fc-abd6-3df1b295c7f2
+		sourceLineageTag: city_id
+		summarizeBy: none
+		sourceColumn: city_id
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: ebec8af6-bc05-426a-b583-2f0e62bd6083
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_type
+		dataType: string
+		lineageTag: c43a5593-0445-4474-b439-c673ddb5386b
+		sourceLineageTag: location_type
+		summarizeBy: none
+		sourceColumn: location_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacity_tier
+		dataType: string
+		lineageTag: c7191886-382e-412e-8c91-5074b84f45dd
+		sourceLineageTag: capacity_tier
+		summarizeBy: none
+		sourceColumn: capacity_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column opened_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c66abc76-4da6-4f5d-aa07-488cab73fa55
+		sourceLineageTag: opened_date
+		summarizeBy: none
+		sourceColumn: opened_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column serves_fresh
+		dataType: int64
+		formatString: 0
+		lineageTag: 801036c9-6ce2-4b31-9780-6493788cce76
+		sourceLineageTag: serves_fresh
+		summarizeBy: none
+		sourceColumn: serves_fresh
+
+		annotation SummarizationSetBy = User
+
+	partition dim_kitchen = entity
+		mode: directLake
+		source
+			entityName: dim_kitchen
+			expressionSource: 'DirectLake - OneLake'
+

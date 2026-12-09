@@ -1,0 +1,68 @@
+table dim_menu_item
+	lineageTag: 5e73a721-875b-423c-90af-ee5f809e9fa2
+	sourceLineageTag: [dbo].[dim_menu_item]
+
+	column item_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 57600c31-a8e6-4e28-a8fa-0314224f4cbf
+		sourceLineageTag: item_id
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = User
+
+	column item_name
+		dataType: string
+		lineageTag: 4e7b1b21-2aea-410a-b6b5-50911005e4b9
+		sourceLineageTag: item_name
+		summarizeBy: none
+		sourceColumn: item_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column menu_line
+		dataType: string
+		lineageTag: bc15c59c-4c3d-46d7-b347-b74be2fc5b5f
+		sourceLineageTag: menu_line
+		summarizeBy: none
+		sourceColumn: menu_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: d3374635-5efc-44a4-bcfa-cf2f4741d36d
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_rupees
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 835cb81d-8a25-4612-8797-2a6c7566b0ec
+		sourceLineageTag: price_rupees
+		summarizeBy: none
+		sourceColumn: price_rupees
+
+		annotation SummarizationSetBy = User
+
+	column is_veg
+		dataType: int64
+		formatString: 0
+		lineageTag: 652998c7-607f-44ae-a039-772ea69bd702
+		sourceLineageTag: is_veg
+		summarizeBy: none
+		sourceColumn: is_veg
+
+		annotation SummarizationSetBy = User
+
+	partition dim_menu_item = entity
+		mode: directLake
+		source
+			entityName: dim_menu_item
+			expressionSource: 'DirectLake - OneLake'
+
